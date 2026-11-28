@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Bells — floral directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush: #f4c9d2;
+      --blush-deep: #e7a8b6;
+      --petal: #fbeff1;
+      --ivory: #fbf6f2;
+      --cream: #f3e6df;
+      --rose: #8d4458;
+      --ink: #3a2a30;
+      --sage: #7d947c;
+      --muted: #8a7078;
+      --line: rgba(141, 68, 88, 0.28);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Outfit", sans-serif;
+      --script: "Great Vibes", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #efe6e4;
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    .switcher {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: rgba(255, 251, 250, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .switcher a {
+      color: var(--rose);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .switcher a:hover { background: var(--blush); color: var(--ink); }
+
+    .screen {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .tag {
+      position: absolute;
+      top: 72px;
+      left: 28px;
+      z-index: 5;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    /* ---------- shared florals ---------- */
+    .bloom { position: absolute; pointer-events: none; }
+
+    /* ---------- 01 garden editorial ---------- */
+    .editorial {
+      background:
+        radial-gradient(ellipse at 50% 0%, #fff 0%, var(--ivory) 55%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 120px 32px 72px;
+    }
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow {
+      margin: 48px 0 0;
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    .names {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(64px, 8vw, 112px);
+      line-height: 0.9;
+      margin: 12px 0 0;
+      color: var(--ink);
+    }
+    .amp { font-style: italic; color: var(--rose); font-weight: 400; }
+    .rule {
+      width: 72px;
+      height: 1px;
+      background: var(--blush-deep);
+      margin: 28px auto;
+      border: 0;
+    }
+    .dates {
+      display: flex;
+      gap: 48px;
+      align-items: stretch;
+    }
+    .date-block { min-width: 180px; }
+    .date-block span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .date-block strong {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 28px;
+    }
+    .divider {
+      width: 1px;
+      background: var(--line);
+    }
+    .count {
+      margin-top: 36px;
+      display: flex;
+      gap: 18px;
+    }
+    .count div {
+      min-width: 72px;
+      padding: 12px 8px 10px;
+      background: var(--petal);
+      border: 1px solid var(--blush);
+    }
+    .count b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .count small {
+      display: block;
+      margin-top: 4px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .note {
+      margin-top: 28px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--rose);
+    }
+
+    /* ---------- 02 invitation ---------- */
+    .invitation {
+      background: #f7d5dc;
+      display: grid;
+      place-items: center;
+      padding: 88px 24px;
+    }
+    .card {
+      width: min(760px, 92vw);
+      background: #fffaf8;
+      border: 1px solid rgba(141, 68, 88, 0.35);
+      padding: 28px;
+      position: relative;
+    }
+    .card-inner {
+      border: 1px solid rgba(141, 68, 88, 0.22);
+      padding: 56px 40px 48px;
+      text-align: center;
+    }
+    .script {
+      font-family: var(--script);
+      font-size: 42px;
+      color: var(--rose);
+      margin: 0;
+      line-height: 1;
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(56px, 7vw, 84px);
+      margin: 8px 0 0;
+      line-height: 0.92;
+    }
+    .families {
+      margin: 18px 0 0;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .event-list {
+      margin: 32px auto 0;
+      display: grid;
+      gap: 14px;
+      max-width: 420px;
+    }
+    .event {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+    .event em {
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      align-self: center;
+    }
+    .rsvp {
+      margin-top: 32px;
+      display: inline-block;
+      background: var(--blush);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 12px 28px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .days-line {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--rose);
+      font-size: 20px;
+    }
+
+    /* ---------- 03 botanical ---------- */
+    .botanical {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: #fffdfc;
+    }
+    .botanical-copy {
+      padding: 120px 72px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .botanical nav {
+      display: flex;
+      gap: 22px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+    .botanical h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(72px, 8vw, 120px);
+      line-height: 0.84;
+      margin: 0;
+    }
+    .botanical h2 span {
+      display: block;
+      font-style: italic;
+      color: var(--rose);
+    }
+    .meta {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 20px;
+      align-items: baseline;
+      max-width: 420px;
+    }
+    .meta span {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta strong {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--rose);
+    }
+    .big-count {
+      margin-top: 40px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .big-count b {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 92px;
+      line-height: 0.8;
+      color: var(--blush-deep);
+    }
+    .big-count span {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 28px;
+      color: var(--ink);
+    }
+    .botanical-art {
+      background: var(--petal);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    /* ---------- system ---------- */
+    .system {
+      background: var(--ivory);
+      padding: 88px 64px 100px;
+    }
+    .system h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 48px;
+      margin: 0 0 8px;
+    }
+    .system > p { color: var(--muted); margin: 0 0 36px; max-width: 560px; }
+    .swatches, .type-row, .motif-row {
+      display: grid;
+      gap: 16px;
+    }
+    .swatches { grid-template-columns: repeat(6, 1fr); margin-bottom: 40px; }
+    .swatch { min-height: 120px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .swatch b { font-size: 13px; font-weight: 500; }
+    .swatch span { font-size: 12px; letter-spacing: 0.04em; opacity: 0.75; }
+    .type-row { grid-template-columns: 1.4fr 1fr 1fr; margin-bottom: 40px; align-items: end; }
+    .type-row article { border-top: 1px solid var(--line); padding-top: 16px; }
+    .type-row small { letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-size: 11px; }
+    .specimen-serif { font-family: var(--serif); font-size: 64px; line-height: 0.9; margin: 10px 0 0; }
+    .specimen-script { font-family: var(--script); font-size: 56px; color: var(--rose); margin: 10px 0 0; }
+    .specimen-sans { font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; margin: 18px 0 0; }
+    .motif-row { grid-template-columns: repeat(4, 1fr); }
+    .motif {
+      background: white;
+      border: 1px solid var(--line);
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .motif figcaption {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .botanical { grid-template-columns: 1fr; }
+      .botanical-copy { padding: 110px 28px 48px; }
+      .botanical-art { min-height: 420px; }
+      .dates { flex-direction: column; gap: 18px; }
+      .divider { width: 72px; height: 1px; margin: 0 auto; }
+      .swatches, .type-row, .motif-row { grid-template-columns: 1fr 1fr; }
+      .system { padding: 72px 24px; }
+      .tag { left: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="switcher">
+    <a href="#editorial">01 Garden</a>
+    <a href="#invitation">02 Invitation</a>
+    <a href="#botanical">03 Botanical</a>
+    <a href="#system">System</a>
+  </nav>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="peony" viewBox="0 0 120 120">
+        <g fill="none" stroke="#c98496" stroke-width="1.15">
+          <circle cx="60" cy="60" r="10" />
+          <ellipse cx="60" cy="38" rx="12" ry="18" />
+          <ellipse cx="60" cy="82" rx="12" ry="18" />
+          <ellipse cx="38" cy="60" rx="18" ry="12" />
+          <ellipse cx="82" cy="60" rx="18" ry="12" />
+          <ellipse cx="44" cy="44" rx="14" ry="16" transform="rotate(-40 44 44)" />
+          <ellipse cx="76" cy="44" rx="14" ry="16" transform="rotate(40 76 44)" />
+          <ellipse cx="44" cy="76" rx="14" ry="16" transform="rotate(40 44 76)" />
+          <ellipse cx="76" cy="76" rx="14" ry="16" transform="rotate(-40 76 76)" />
+        </g>
+        <circle cx="60" cy="60" r="3.5" fill="#e7a8b6" stroke="none" />
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 80 220">
+        <g fill="none" stroke="#7d947c" stroke-width="1.2">
+          <path d="M40 210 C42 150 38 90 40 16" />
+          <ellipse cx="28" cy="60" rx="12" ry="6" transform="rotate(-30 28 60)" />
+          <ellipse cx="54" cy="88" rx="13" ry="6" transform="rotate(28 54 88)" />
+          <ellipse cx="26" cy="116" rx="12" ry="6" transform="rotate(-34 26 116)" />
+          <ellipse cx="55" cy="146" rx="13" ry="6" transform="rotate(32 55 146)" />
+          <ellipse cx="30" cy="176" rx="11" ry="5.5" transform="rotate(-24 30 176)" />
+        </g>
+        <use href="#peony" x="4" y="-8" width="72" height="72" />
+      </symbol>
+      <symbol id="corner" viewBox="0 0 180 180">
+        <g fill="none" stroke="#c98496" stroke-width="1.1">
+          <path d="M8 172 C40 140 30 80 70 60 C96 48 90 20 120 12" />
+          <path d="M20 168 C60 150 48 110 88 96" />
+        </g>
+        <g fill="none" stroke="#7d947c" stroke-width="1.1">
+          <ellipse cx="78" cy="78" rx="16" ry="7" transform="rotate(-40 78 78)" />
+          <ellipse cx="104" cy="58" rx="14" ry="6" transform="rotate(-10 104 58)" />
+          <ellipse cx="52" cy="112" rx="15" ry="6" transform="rotate(-60 52 112)" />
+        </g>
+        <use href="#peony" x="96" y="0" width="70" height="70" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <section class="screen editorial" id="editorial">
+    <p class="tag">Direction 01 · Garden editorial</p>
+    <svg class="bloom" style="top:-20px;left:-30px" width="220" height="220"><use href="#corner" /></svg>
+    <svg class="bloom" style="top:-20px;right:-30px;transform:scaleX(-1)" width="220" height="220"><use href="#corner" /></svg>
+    <svg class="bloom" style="bottom:-40px;left:-10px;transform:scaleY(-1)" width="200" height="200"><use href="#corner" /></svg>
+    <svg class="bloom" style="bottom:-40px;right:-10px;transform:scale(-1)" width="200" height="200"><use href="#corner" /></svg>
+
+    <nav class="nav">
+      <span>Story</span><span>Details</span><span>Gallery</span><span>RSVP</span>
+    </nav>
+    <p class="eyebrow">The wedding of</p>
+    <h1 class="names">Aria <span class="amp">&amp;</span> Julian</h1>
+    <hr class="rule" />
+    <div class="dates">
+      <div class="date-block">
+        <span>Engagement</span>
+        <strong>14 February 2027</strong>
+      </div>
+      <div class="divider"></div>
+      <div class="date-block">
+        <span>Wedding</span>
+        <strong>12 June 2027</strong>
+      </div>
+    </div>
+    <div class="count" data-target="2027-02-14T00:00:00">
+      <div><b data-part="days">—</b><small>Days</small></div>
+      <div><b data-part="hours">—</b><small>Hours</small></div>
+      <div><b data-part="minutes">—</b><small>Minutes</small></div>
+      <div><b data-part="seconds">—</b><small>Seconds</small></div>
+    </div>
+    <p class="note">until we are engaged</p>
+  </section>
+
+  <section class="screen invitation" id="invitation">
+    <p class="tag">Direction 02 · Paper invitation</p>
+    <svg class="bloom" style="top:40px;left:4vw" width="90" height="250"><use href="#sprig" /></svg>
+    <svg class="bloom" style="bottom:30px;right:5vw;transform:scaleY(-1)" width="90" height="250"><use href="#sprig" /></svg>
+    <svg class="bloom" style="top:80px;right:8vw;opacity:.85" width="140" height="140"><use href="#peony" /></svg>
+    <svg class="bloom" style="bottom:70px;left:8vw;opacity:.85" width="120" height="120"><use href="#peony" /></svg>
+
+    <article class="card">
+      <div class="card-inner">
+        <p class="script">together</p>
+        <p class="families">with their families</p>
+        <h2>Aria <span class="amp">&amp;</span> Julian</h2>
+        <div class="event-list">
+          <div class="event"><em>Engagement</em><span>14 February 2027</span></div>
+          <div class="event"><em>Wedding</em><span>12 June 2027</span></div>
+        </div>
+        <p class="days-line"><span data-days>—</span> days until the engagement</p>
+        <a class="rsvp" href="#invitation">View invitation</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="screen botanical" id="botanical">
+    <div class="botanical-copy">
+      <p class="tag" style="position:static;margin:0 0 28px">Direction 03 · Botanical minimal</p>
+      <nav>
+        <span>Story</span><span>Details</span><span>Gallery</span><span>RSVP</span>
+      </nav>
+      <h2>Aria <span>&amp; Julian</span></h2>
+      <div class="meta">
+        <span>Engagement</span><strong>14 February 2027</strong>
+        <span>Wedding</span><strong>12 June 2027</strong>
+      </div>
+      <div class="big-count">
+        <b data-days>—</b>
+        <span>days to the engagement</span>
+      </div>
+    </div>
+    <div class="botanical-art">
+      <svg width="280" height="640" viewBox="0 0 80 220" style="height:78vh;width:auto">
+        <use href="#sprig" />
+      </svg>
+    </div>
+  </section>
+
+  <section class="system" id="system">
+    <p class="tag" style="position:static">Palette, type, motifs</p>
+    <h2>A light-pink floral system</h2>
+    <p>One blush primary, ivory paper, rosewood type, and sage only inside the drawings. Sample names and dates stand in until yours are set.</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#f4c9d2"><b>Blush</b><span>#F4C9D2</span></div>
+      <div class="swatch" style="background:#e7a8b6"><b>Blush deep</b><span>#E7A8B6</span></div>
+      <div class="swatch" style="background:#fbeff1"><b>Petal</b><span>#FBEFF1</span></div>
+      <div class="swatch" style="background:#fbf6f2"><b>Ivory</b><span>#FBF6F2</span></div>
+      <div class="swatch" style="background:#8d4458;color:#fff"><b>Rosewood</b><span>#8D4458</span></div>
+      <div class="swatch" style="background:#7d947c;color:#fff"><b>Sage</b><span>#7D947C</span></div>
+    </div>
+    <div class="type-row">
+      <article>
+        <small>Cormorant Garamond · names and dates</small>
+        <p class="specimen-serif">Aria &amp; Julian</p>
+      </article>
+      <article>
+        <small>Great Vibes · short script only</small>
+        <p class="specimen-script">together</p>
+      </article>
+      <article>
+        <small>Outfit · labels and navigation</small>
+        <p class="specimen-sans">Gallery</p>
+      </article>
+    </div>
+    <div class="motif-row">
+      <figure class="motif"><svg width="110" height="110"><use href="#peony" /></svg><figcaption>Peony</figcaption></figure>
+      <figure class="motif"><svg width="70" height="160"><use href="#sprig" /></svg><figcaption>Garden sprig</figcaption></figure>
+      <figure class="motif"><svg width="140" height="140"><use href="#corner" /></svg><figcaption>Corner spray</figcaption></figure>
+      <figure class="motif">
+        <div style="text-align:center">
+          <div style="font-family:var(--serif);font-size:42px;color:#8d4458">A <span style="font-style:italic">&amp;</span> J</div>
+          <figcaption style="margin-top:12px">Monogram</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <script>
+    const target = new Date("2027-02-14T00:00:00");
+    function parts(now) {
+      const diff = Math.max(0, target - now);
+      return {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff / 3600000) % 24),
+        minutes: Math.floor((diff / 60000) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      };
+    }
+    function tick() {
+      const p = parts(new Date());
+      document.querySelectorAll("[data-part]").forEach((el) => {
+        const key = el.getAttribute("data-part");
+        el.textContent = String(p[key]).padStart(2, "0");
+      });
+      document.querySelectorAll("[data-days]").forEach((el) => {
+        el.textContent = String(p.days);
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

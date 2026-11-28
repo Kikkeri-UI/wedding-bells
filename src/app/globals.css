@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand primitives */
+  --blush: #f4c9d2;
+  --blush-deep: #e7a8b6;
+  --petal: #fbeff1;
+  --ivory: #fbf6f2;
+  --cream: #f3e6df;
+  --rosewood: #8d4458;
+  --sage: #7d947c;
+  --ink: #3a2a30;
+  --dust: #8a7078;
+  --line: color-mix(in srgb, var(--rosewood) 28%, transparent);
+  --paper: #fffaf8;
+
+  /* shadcn semantic tokens → floral theme */
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--blush);
+  --primary-foreground: var(--ink);
+  --secondary: var(--petal);
+  --secondary-foreground: var(--rosewood);
+  --muted: var(--cream);
+  --muted-foreground: var(--dust);
+  --accent: var(--rosewood);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--blush-deep);
+  --chart-1: var(--blush);
+  --chart-2: var(--rosewood);
+  --chart-3: var(--sage);
+  --chart-4: var(--blush-deep);
+  --chart-5: var(--cream);
+  --radius: 0.25rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--blush);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--petal);
+  --sidebar-accent-foreground: var(--rosewood);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--blush-deep);
+}
+
+@theme inline {
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-petal: var(--petal);
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-rosewood: var(--rosewood);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
+  --color-dust: var(--dust);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-great-vibes);
+  --font-heading: var(--font-cormorant);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  ::selection {
+    background: var(--blush);
+    color: var(--ink);
+  }
+}
