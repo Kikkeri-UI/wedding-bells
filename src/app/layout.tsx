@@ -23,8 +23,9 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Wedding Bells",
-  description: "A floral wedding website for Aria & Julian.",
+  title: "Navya & Sagar",
+  description:
+    "Join Navya and Sagar as they celebrate their engagement on 31 January 2027.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

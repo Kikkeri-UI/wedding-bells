@@ -5,8 +5,8 @@ type MonogramProps = {
 };
 
 export function Monogram({
-  brideInitial = "A",
-  groomInitial = "J",
+  brideInitial = "N",
+  groomInitial = "S",
   className = "",
 }: MonogramProps) {
   return (
