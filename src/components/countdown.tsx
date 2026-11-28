@@ -47,7 +47,7 @@ export function Countdown({ className, noteClassName }: CountdownProps) {
   return (
     <div className={cn("flex flex-col items-center gap-4", className)}>
       <div
-        className="flex flex-wrap justify-center gap-3 sm:gap-4"
+        className="flex flex-wrap gap-3 sm:gap-4"
         aria-live="polite"
         aria-atomic="true"
       >

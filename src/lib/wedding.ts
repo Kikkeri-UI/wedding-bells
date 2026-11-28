@@ -20,6 +20,10 @@ export const wedding = {
     supporting: "Join us as we celebrate our engagement.",
     countdownNote: "until we are engaged",
   },
+  hero: {
+    src: "/images/navya-sagar-hero.jpg",
+    alt: "Navya and Sagar together",
+  },
 } as const;
 
 export type CountdownParts = {

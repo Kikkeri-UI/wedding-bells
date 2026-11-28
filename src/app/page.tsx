@@ -1,20 +1,21 @@
 import { CornerSpray } from "@/components/brand";
 import { Countdown } from "@/components/countdown";
+import { OvalPortrait } from "@/components/oval-portrait";
 import { SiteNav } from "@/components/site-nav";
 import { wedding } from "@/lib/wedding";
 
 export default function Home() {
-  const { bride, groom, engagement, copy } = wedding;
+  const { bride, groom, engagement, copy, hero } = wedding;
 
   return (
     <main className="flex flex-1 flex-col">
       <section
         id="engagement"
-        className="relative flex min-h-dvh flex-col items-center overflow-hidden px-6 pb-16 pt-10 text-center sm:px-10 sm:pt-12"
+        className="relative flex min-h-dvh flex-col overflow-x-clip px-6 pb-16 pt-10 sm:px-10 sm:pt-12 lg:px-12"
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,var(--ivory)_58%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,var(--ivory)_60%)]"
         />
 
         <div className="pointer-events-none absolute -left-8 -top-6 animate-[soft-float_9s_ease-in-out_infinite]">
@@ -34,47 +35,53 @@ export default function Home() {
         </div>
         <div className="pointer-events-none absolute -bottom-10 -left-4">
           <CornerSpray
-            className="h-40 w-40 -scale-y-100 text-blush-deep opacity-55 sm:h-48 sm:w-48"
+            className="h-40 w-40 -scale-y-100 text-blush-deep opacity-50 sm:h-48 sm:w-48"
             aria-hidden
           />
         </div>
         <div className="pointer-events-none absolute -bottom-10 -right-4">
           <CornerSpray
-            className="h-40 w-40 -scale-100 text-blush-deep opacity-55 sm:h-48 sm:w-48"
+            className="h-40 w-40 -scale-100 text-blush-deep opacity-50 sm:h-48 sm:w-48"
             aria-hidden
           />
         </div>
 
-        <SiteNav />
+        <SiteNav className="justify-center md:justify-start" />
 
-        <div className="relative z-10 mt-16 flex flex-1 flex-col items-center justify-center sm:mt-20">
-          <p className="animate-[fade-up_0.9s_ease_both] font-sans text-[12px] tracking-[0.42em] uppercase text-rosewood">
-            {copy.eyebrow}
-          </p>
+        <div className="relative z-10 mx-auto mt-12 grid w-full max-w-5xl flex-1 items-center gap-10 md:mt-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+          <div className="order-2 text-center animate-[fade-up_0.9s_ease_both] md:order-1 md:text-left">
+            <p className="font-sans text-[12px] tracking-[0.42em] uppercase text-rosewood">
+              {copy.eyebrow}
+            </p>
 
-          <h1 className="mt-4 animate-[fade-up_1s_ease_both] font-serif text-[clamp(3.75rem,12vw,7rem)] font-medium leading-[0.9] text-ink [animation-delay:80ms]">
-            {bride.firstName}{" "}
-            <span className="italic font-normal text-rosewood">&amp;</span>{" "}
-            {groom.firstName}
-          </h1>
+            <h1 className="mt-4 font-serif text-[clamp(3.25rem,7vw,5.25rem)] font-medium leading-[0.92] text-ink">
+              {bride.firstName}{" "}
+              <span className="font-normal italic text-rosewood">&amp;</span>{" "}
+              {groom.firstName}
+            </h1>
 
-          <div
-            className="mx-auto mt-7 h-px w-16 animate-[fade-up_1s_ease_both] bg-blush-deep [animation-delay:140ms]"
-            aria-hidden
-          />
+            <div
+              className="mx-auto mt-7 h-px w-16 bg-blush-deep md:mx-0"
+              aria-hidden
+            />
 
-          <p className="mt-7 animate-[fade-up_1s_ease_both] font-sans text-[11px] tracking-[0.24em] uppercase text-dust [animation-delay:180ms]">
-            {engagement.label}
-          </p>
-          <p className="mt-2 animate-[fade-up_1s_ease_both] font-serif text-3xl font-medium text-ink sm:text-4xl [animation-delay:220ms]">
-            {engagement.displayDate}
-          </p>
+            <p className="mt-7 font-sans text-[11px] tracking-[0.24em] uppercase text-dust">
+              {engagement.label}
+            </p>
+            <p className="mt-2 font-serif text-3xl font-medium text-ink sm:text-4xl">
+              {engagement.displayDate}
+            </p>
 
-          <p className="mt-5 max-w-md animate-[fade-up_1s_ease_both] font-serif text-lg italic text-rosewood sm:text-xl [animation-delay:260ms]">
-            {copy.supporting}
-          </p>
+            <p className="mx-auto mt-4 max-w-md font-serif text-lg italic text-rosewood md:mx-0 sm:text-xl">
+              {copy.supporting}
+            </p>
 
-          <Countdown className="mt-10 animate-[fade-up_1.1s_ease_both] [animation-delay:320ms]" />
+            <Countdown className="mt-8 items-center md:items-start" />
+          </div>
+
+          <div className="order-1 flex justify-center animate-[fade-up_1s_ease_both] [animation-delay:120ms] md:order-2 md:justify-end">
+            <OvalPortrait src={hero.src} alt={hero.alt} />
+          </div>
         </div>
       </section>
 
